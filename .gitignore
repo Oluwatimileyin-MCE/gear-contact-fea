@@ -1,0 +1,13 @@
+*.frd
+*.msh
+*.vtu
+*.dat
+*.sta
+*.cvg
+*.12d
+*.inp
+*.log
+*.bak
+*.step
+__pycache__/
+*-env/
