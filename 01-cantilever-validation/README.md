@@ -32,3 +32,5 @@ I = b h^3 / 12 = 1666.7 mm^4. Tip deflection = F L^3 / (3 E I) = 0.7619 mm. Bend
 - Gmsh and CalculiX order the 10 nodes of a quadratic tet differently (the last two are swapped); the deck writer reorders them.
 - `ccx2paraview` needs `vtk` installed and crashed on complex eigenvalues; `tools/patch_ccx2paraview.sh` fixes it.
 - Gmsh needed extra system libraries (libXft and others) on a fresh Ubuntu.
+
+![Bending stress (XX), deformation scaled x50](beam_stress.png)
