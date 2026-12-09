@@ -5,7 +5,7 @@ import gmsh
 import numpy as np
 
 # ---- Units: mm, N, MPa. Plane strain, 1 mm thick, so forces are N per mm ----
-FACE_BASE = int(sys.argv[1]) if len(sys.argv) > 1 else 2      # CPE6 edges 1-2, 2-3, 3-1 -> S3, S4, S5
+FACE_BASE = int(sys.argv[1]) if len(sys.argv) > 1 else 0   # CPE6 edges 1-2, 2-3, 3-1 -> S1, S2, S3 (checked: base 0 gives contact)
 MIN_SIZE = float(sys.argv[2]) if len(sys.argv) > 2 else 0.02  # element size at the contact, mm
 R, LB, HB = 20.0, 20.0, 20.0     # cylinder radius, block length and height (half model, x >= 0)
 E, NU = 210000.0, 0.3
@@ -196,7 +196,7 @@ fy = abs(force[1])                       # reaction on the half model, N per mm
 
 top = sorted((xyz[n][0], -S[n][1]) for n in sets["BLKTOP"] if n in S)   # (x, contact pressure)
 xs, ps = np.array([t[0] for t in top]), np.array([t[1] for t in top])
-p_peak = ps.max()
+p_peak = (0.5 * (ps[:-1] + ps[1:])).max()   # pair-averaged: raw nodal values alternate high/low
 if p_peak <= 0 or fy < 1e-6:
     sys.exit("No contact detected. Rerun with the other face numbering: python hertz_sim.py 0")
 integral = (np.trapezoid if hasattr(np, "trapezoid") else np.trapz)(ps, xs)

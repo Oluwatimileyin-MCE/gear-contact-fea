@@ -1,0 +1,25 @@
+=== element size at the contact: 0.08 mm ===
+mesh: 2113 nodes, 477 + 514 triangles, 30 slave faces, 25 master faces
+line load W (from the reaction force) = 162.2 N/mm
+FEA:                  b = 0.1990 mm (+/- element size) | p0 = 556.1 MPa | tau_max = 167.4 MPa at 0.1592 mm
+peak pressure error +1.91 % | pressure integral vs reaction force -1.10 %
+=== element size at the contact: 0.04 mm ===
+mesh: 4061 nodes, 943 + 1002 triangles, 40 slave faces, 35 master faces
+line load W (from the reaction force) = 162.3 N/mm
+FEA:                  b = 0.1790 mm (+/- element size) | p0 = 562.0 MPa | tau_max = 162.9 MPa at 0.1591 mm
+peak pressure error +2.95 % | pressure integral vs reaction force -0.53 %
+=== element size at the contact: 0.02 mm ===
+mesh: 10250 nodes, 2486 + 2518 triangles, 57 slave faces, 53 master faces
+line load W (from the reaction force) = 162.3 N/mm
+FEA:                  b = 0.1875 mm (+/- element size) | p0 = 589.5 MPa | tau_max = 161.9 MPa at 0.1579 mm
+peak pressure error +7.99 % | pressure integral vs reaction force -0.72 %
+=== element size at the contact: 0.01 mm ===
+mesh: 32033 nodes, 7891 + 7940 triangles, 90 slave faces, 85 master faces
+line load W (from the reaction force) = 162.3 N/mm
+FEA:                  b = 0.1897 mm (+/- element size) | p0 = 608.8 MPa | tau_max = 162.0 MPa at 0.1497 mm
+peak pressure error +11.51 % | pressure integral vs reaction force -1.26 %
+=== element size at the contact: 0.005 mm ===
+mesh: 115037 nodes, 28491 + 28716 triangles, 153 slave faces, 148 master faces
+line load W (from the reaction force) = 162.3 N/mm
+FEA:                  b = 0.1942 mm (+/- element size) | p0 = 605.7 MPa | tau_max = 161.9 MPa at 0.1494 mm
+peak pressure error +10.94 % | pressure integral vs reaction force -1.45 %

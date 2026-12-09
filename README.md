@@ -8,7 +8,7 @@ Pipeline: build123d (CAD in Python) -> STEP -> Gmsh (mesh) -> CalculiX (solve) -
 |---|---|
 | `common/` parametric part library (five parts, volume-checked) | done |
 | `01-cantilever-validation/` | done |
-| `02-hertz-cylinders/` line contact vs Hertz theory | planned |
+| `02-hertz-cylinders/` line contact vs Hertz theory | done |
 | `03-gear-tooth-bending/` root stress vs Lewis | planned |
 | `04-gear-pair-contact/` contact pressure at several roll angles | planned |
 | `05-failure-log/` deliberate failures and fixes | planned |
