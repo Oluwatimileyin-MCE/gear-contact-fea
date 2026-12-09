@@ -33,3 +33,6 @@ One geometry and one load level; frictionless; penalty stiffness not varied; the
 1. **Silent no-contact:** with the wrong 2D face numbering (S3 to S5 instead of S1 to S3) CalculiX converged and finished with zero contact. Found by checking that the reaction force and the peak pressure were positive.
 2. The first result parser looked for a block called `S`; CalculiX writes it as `STRESS`.
 3. Reading the raw nodal maximum gave an error that grew with mesh refinement; the profile plot exposed the alternation.
+
+## Note on the contact half-width column
+b is the outermost surface node whose pressure exceeds 10 % of the peak. The convergence table's b values were measured against the raw nodal maximum; the current `hertz_sim.py` measures against the pair-averaged maximum, which moves b outward by about half an element (for example 0.1946 mm instead of 0.1897 mm at 0.01 mm). Both are within one element of the Hertz value (0.1893 mm). A threshold crossing cannot resolve b better than the element size, so b is a coarse check; the pressure profile and tau_max are the stronger checks.
