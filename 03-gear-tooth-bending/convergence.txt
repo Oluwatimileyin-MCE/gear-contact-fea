@@ -1,0 +1,12 @@
+mesh: 1270 nodes, 603 triangles, element size at the roots 0.4 mm
+loaded-side root, max tension:    172.5 MPa at r = 26.79 mm, angle -5.69 deg
+Lewis: 88.4 MPa | FEA / Lewis = 1.95
+mesh: 3398 nodes, 1653 triangles, element size at the roots 0.2 mm
+loaded-side root, max tension:    172.7 MPa at r = 26.91 mm, angle -5.56 deg
+Lewis: 88.4 MPa | FEA / Lewis = 1.95
+mesh: 10914 nodes, 5387 triangles, element size at the roots 0.1 mm
+loaded-side root, max tension:    173.1 MPa at r = 26.89 mm, angle -5.58 deg
+Lewis: 88.4 MPa | FEA / Lewis = 1.96
+mesh: 39202 nodes, 19483 triangles, element size at the roots 0.05 mm
+loaded-side root, max tension:    173.2 MPa at r = 26.87 mm, angle -5.60 deg
+Lewis: 88.4 MPa | FEA / Lewis = 1.96
