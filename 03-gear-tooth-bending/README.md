@@ -28,7 +28,7 @@ Opposite root (0.1 mm mesh): maximum compression -214.0 MPa. Applied load (-49.2
 ## Findings
 - The root stress converges quickly (0.06 % change between the two finest meshes) and the peak stays at the same position on the fillet.
 - Tension is on the loaded root and compression on the opposite one, as expected for a cantilever tooth. Compression is larger because the radial component of the tip load adds uniform compression.
-- FEA exceeds Lewis by about 1.96. The Lewis equation has no stress-concentration factor, so FEA above Lewis is the expected direction; the size of the gap has not been checked against published fillet concentration factors.
+- FEA exceeds Lewis by about 1.96. The Lewis equation has no stress-concentration factor, so FEA above Lewis is the expected direction; the gap is quantified in the next section.
 
 ## Limits
 - Root shape is a circular fillet plus a straight line, not the true trochoid of a generated tooth.
@@ -40,3 +40,18 @@ Opposite root (0.1 mm mesh): maximum compression -214.0 MPa. Applied load (-49.2
 ## Problems found along the way
 1. The first thickness check picked the nearest outline node instead of interpolating, so it was off by 0.036 mm; fixed by interpolating at the exact pitch radius.
 2. The involute points bunched up near the base circle (shortest segment 0.0034 mm); fixed by spacing them uniformly along the curve.
+
+## Stress concentration factor (nominal-stress check)
+`tooth_nominal.py` takes three sections through the tooth and computes the nominal stress from statics (axial part from the force component along the tooth axis, bending part from its moment about the section centre), then divides the FEA peak stresses (173.1 MPa tension, 214.0 MPa compression) by it.
+
+| Reference section | Nominal tension | Nominal compression | Kt (tension) | Kt (compression) |
+|---|---|---|---|---|
+| 30 degree tangent point | 95.1 MPa | -113.3 MPa | 1.82 | 1.89 |
+| Fillet/wall junction | 93.4 MPa | -112.7 MPa | 1.85 | 1.90 |
+| Wall, 0.4 mm further | 82.8 MPa | -101.8 MPa | 2.09 | 2.10 |
+
+- Kt is about 1.8 to 1.9 at the two sections on the fillet, and tension and compression agree within 4 % at each section.
+- Kt depends on the reference section: further up the wall the nominal stress drops (shorter lever arm) while the FEA peak stays at the fillet, so the ratio rises to 2.1. Kt must be quoted with its reference section.
+- The nominal tension at the 30 degree section (95.1 MPa) is within about 8 % of the Lewis value (88.4 MPa), so FEA/Lewis = 1.96 is mostly the fillet concentration. This also makes the tabulated Y plausible, but only roughly: Lewis uses its own critical section and ignores the radial force component.
+- Not yet compared with a published concentration-factor chart.
+- Beam theory is applied to a stubby tooth (about as long as it is thick), so the nominal stress is approximate.
