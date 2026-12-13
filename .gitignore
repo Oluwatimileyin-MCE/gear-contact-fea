@@ -11,3 +11,4 @@
 *.step
 __pycache__/
 *-env/
+spooles.out
