@@ -1,0 +1,48 @@
+=== K = 1e8, element size 0.02 mm ===
+mesh: 11536 nodes, 2803 + 2807 triangles, 60 slave faces, 60 master faces
+contact force 64.7 N/mm, 20.01 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 5.130 mm): b = 0.0605 mm | p0 = 680.6 MPa
+FEA pair-averaged:                    b = 0.0586 mm (+/- element size) | p0 = 684.5 MPa
+peak pressure error +0.58 % | pressure integral vs contact force -0.00 %
+=== K = 1e8, element size 0.01 mm ===
+mesh: 16848 nodes, 4121 + 4121 triangles, 84 slave faces, 84 master faces
+contact force 64.7 N/mm, 20.01 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 5.130 mm): b = 0.0605 mm | p0 = 680.6 MPa
+FEA pair-averaged:                    b = 0.0593 mm (+/- element size) | p0 = 684.8 MPa
+peak pressure error +0.61 % | pressure integral vs contact force +0.05 %
+=== K = 1e8, element size 0.005 mm ===
+mesh: 31608 nodes, 7791 + 7791 triangles, 124 slave faces, 124 master faces
+contact force 64.7 N/mm, 20.01 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 5.130 mm): b = 0.0605 mm | p0 = 680.6 MPa
+FEA pair-averaged:                    b = 0.0595 mm (+/- element size) | p0 = 682.3 MPa
+peak pressure error +0.25 % | pressure integral vs contact force +0.25 %
+=== K = 1e8, element size 0.0025 mm ===
+mesh: 79456 nodes, 19713 + 19723 triangles, 194 slave faces, 194 master faces
+contact force 64.7 N/mm, 20.01 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 5.130 mm): b = 0.0605 mm | p0 = 680.6 MPa
+FEA pair-averaged:                    b = 0.0603 mm (+/- element size) | p0 = 683.5 MPa
+peak pressure error +0.43 % | pressure integral vs contact force +0.54 %
+=== K = 1e9, element size 0.02 mm ===
+mesh: 11536 nodes, 2803 + 2807 triangles, 60 slave faces, 60 master faces
+contact force 64.8 N/mm, 20.01 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 5.130 mm): b = 0.0606 mm | p0 = 681.0 MPa
+FEA pair-averaged:                    b = 0.0586 mm (+/- element size) | p0 = 691.5 MPa
+peak pressure error +1.55 % | pressure integral vs contact force +0.28 %
+=== K = 1e9, element size 0.01 mm ===
+mesh: 16848 nodes, 4121 + 4121 triangles, 84 slave faces, 84 master faces
+contact force 64.8 N/mm, 20.00 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 5.130 mm): b = 0.0606 mm | p0 = 681.0 MPa
+FEA pair-averaged:                    b = 0.0593 mm (+/- element size) | p0 = 691.4 MPa
+peak pressure error +1.54 % | pressure integral vs contact force +0.38 %
+=== K = 1e9, element size 0.005 mm ===
+mesh: 31608 nodes, 7791 + 7791 triangles, 124 slave faces, 124 master faces
+contact force 64.8 N/mm, 20.00 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 5.130 mm): b = 0.0606 mm | p0 = 680.9 MPa
+FEA pair-averaged:                    b = 0.0595 mm (+/- element size) | p0 = 693.5 MPa
+peak pressure error +1.85 % | pressure integral vs contact force +0.73 %
+=== K = 1e9, element size 0.0025 mm ===
+mesh: 79456 nodes, 19713 + 19723 triangles, 194 slave faces, 194 master faces
+contact force 64.8 N/mm, 20.00 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 5.130 mm): b = 0.0606 mm | p0 = 681.0 MPa
+FEA pair-averaged:                    b = 0.0597 mm (+/- element size) | p0 = 699.7 MPa
+peak pressure error +2.75 % | pressure integral vs contact force +0.91 %

@@ -1,0 +1,15 @@
+=== penalty stiffness K = 1e7 MPa/mm, element size 0.005 mm ===
+contact force 64.0 N/mm, 20.02 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 5.130 mm): b = 0.0602 mm | p0 = 677.0 MPa
+FEA pair-averaged:                    b = 0.0644 mm (+/- element size) | p0 = 638.8 MPa
+peak pressure error -5.63 % | pressure integral vs contact force -0.31 %
+=== penalty stiffness K = 1e8 MPa/mm, element size 0.005 mm ===
+contact force 64.7 N/mm, 20.01 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 5.130 mm): b = 0.0605 mm | p0 = 680.6 MPa
+FEA pair-averaged:                    b = 0.0595 mm (+/- element size) | p0 = 682.3 MPa
+peak pressure error +0.25 % | pressure integral vs contact force +0.25 %
+=== penalty stiffness K = 1e9 MPa/mm, element size 0.005 mm ===
+contact force 64.8 N/mm, 20.00 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 5.130 mm): b = 0.0606 mm | p0 = 680.9 MPa
+FEA pair-averaged:                    b = 0.0595 mm (+/- element size) | p0 = 693.5 MPa
+peak pressure error +1.85 % | pressure integral vs contact force +0.73 %
