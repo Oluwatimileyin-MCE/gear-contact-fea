@@ -27,7 +27,7 @@ Hertz: p0 = 546.0 MPa, b = 0.1892 mm, tau_max = 163.8 MPa. The last mesh refinem
 - Likely cause of the alternation: load sharing between corner and mid-side nodes of quadratic elements in node-to-surface contact. Not tested.
 
 ## Limits
-One geometry and one load level; frictionless; penalty stiffness not varied; the cause of the alternation not isolated; the pair-averaged integral drops the first half-interval at x = 0.
+One geometry and one load level; frictionless; penalty stiffness checked in the section below; the cause of the alternation not isolated; the pair-averaged integral drops the first half-interval at x = 0.
 
 ## Failures along the way
 1. **Silent no-contact:** with the wrong 2D face numbering (S3 to S5 instead of S1 to S3) CalculiX converged and finished with zero contact. Found by checking that the reaction force and the peak pressure were positive.
@@ -36,3 +36,16 @@ One geometry and one load level; frictionless; penalty stiffness not varied; the
 
 ## Note on the contact half-width column
 b is the outermost surface node whose pressure exceeds 10 % of the peak. The convergence table's b values were measured against the raw nodal maximum; the current `hertz_sim.py` measures against the pair-averaged maximum, which moves b outward by about half an element (for example 0.1946 mm instead of 0.1897 mm at 0.01 mm). Both are within one element of the Hertz value (0.1893 mm). A threshold crossing cannot resolve b better than the element size, so b is a coarse check; the pressure profile and tau_max are the stronger checks.
+
+## Penalty-stiffness check (K = 1e7, 1e8, 1e9 MPa/mm)
+Project 4 showed that a soft penalty can bias a narrow contact, so the penalty was varied here too (`penalty_sweep.txt`). Peak-pressure error against Hertz for the measured load (pair-averaged):
+
+| Element size | K = 1e7 | K = 1e8 | K = 1e9 |
+|---|---|---|---|
+| 0.02 mm | -0.77 % | -0.35 % | +0.30 % |
+| 0.01 mm | -0.39 % | +0.19 % | -0.01 % |
+| 0.005 mm | -0.08 % | +0.56 % | +0.08 % |
+
+- All nine results are within 0.8 % of Hertz, so this contact is insensitive to the penalty in this range. The measured line load changes only from 162.3 to 163.6 N/mm.
+- The maximum subsurface shear stress agrees with Hertz within about 1.2 % for all three values (161.9 MPa at K = 1e7, 1.2 % low; 165.7 to 166.2 MPa at K = 1e8 and 1e9, 0.8 to 1.1 % high).
+- Why it holds here and not in project 4: the contact is about three times wider (half-width 0.19 mm against 0.06 mm), so the penalty overlap is a much smaller fraction of the geometric gap (about 6 % against about 19 %).

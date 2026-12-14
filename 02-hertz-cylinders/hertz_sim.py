@@ -1,3 +1,4 @@
+import os
 import subprocess
 import sys
 
@@ -10,8 +11,8 @@ MIN_SIZE = float(sys.argv[2]) if len(sys.argv) > 2 else 0.02  # element size at 
 R, LB, HB = 20.0, 20.0, 20.0     # cylinder radius, block length and height (half model, x >= 0)
 E, NU = 210000.0, 0.3
 DELTA = 0.005                    # prescribed approach of the cylinder top edge, mm
-K_PEN = 1.0e7                    # contact penalty stiffness, MPa/mm
-JOB = f"hertz_{round(MIN_SIZE * 1000)}um"
+K_PEN = float(os.environ.get("K_PEN", "1e7"))
+JOB = f"hertz_{round(MIN_SIZE * 1000)}um" + ("" if K_PEN == 1e7 else f"_k{round(np.log10(K_PEN))}")
 
 # ---- 1. Geometry and mesh ----
 gmsh.initialize()
