@@ -55,3 +55,6 @@ Opposite root (0.1 mm mesh): maximum compression -214.0 MPa. Applied load (-49.2
 - The nominal tension at the 30 degree section (95.1 MPa) is within about 8 % of the Lewis value (88.4 MPa), so FEA/Lewis = 1.96 is mostly the fillet concentration. This also makes the tabulated Y plausible, but only roughly: Lewis uses its own critical section and ignores the radial force component.
 - Not yet compared with a published concentration-factor chart.
 - Beam theory is applied to a stubby tooth (about as long as it is thick), so the nominal stress is approximate.
+
+## Note on the Lewis form factor
+Y = 0.322 for 20 teeth, 20 degree full-depth, is the value in Shigley's Table 14-2 (checked against a reproduction of the table in course notes), used with sigma = Wt / (F m Y). Other sources tabulate different values under different conventions (a curve fit of the same data gives about 0.319; one other textbook table gives 0.283), so Y must come from the same source as the equation form. The derivation of Y neglects the radial force component, which the FEA includes.
