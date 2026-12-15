@@ -21,3 +21,23 @@ contact force 55.2 N/mm, 20.02 deg from the common tangent (line of action: 20.0
 Hertz for that load (R* = 4.246 mm): b = 0.0508 mm | p0 = 690.9 MPa
 FEA pair-averaged:                    b = 0.0504 mm (+/- element size) | p0 = 723.1 MPa
 peak pressure error +4.65 % | pressure integral vs contact force +0.42 %
+=== rho1 = 4.0 mm, 0.005 mm elements, K = 1e7 ===
+contact force 45.1 N/mm, 20.02 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 3.220 mm): b = 0.0400 mm | p0 = 716.9 MPa
+FEA pair-averaged:                    b = 0.0435 mm (+/- element size) | p0 = 713.4 MPa
+peak pressure error -0.49 % | pressure integral vs contact force +1.11 %
+=== rho1 = 4.0 mm, 0.005 mm elements, K = 1e9 ===
+contact force 45.6 N/mm, 20.03 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 3.220 mm): b = 0.0403 mm | p0 = 721.4 MPa
+FEA pair-averaged:                    b = 0.0385 mm (+/- element size) | p0 = 809.0 MPa
+peak pressure error +12.14 % | pressure integral vs contact force +0.97 %
+=== rho1 = 4.0 mm, 0.005 mm elements, K = 1e7 ===
+contact force 45.1 N/mm, 20.02 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 3.220 mm): b = 0.0400 mm | p0 = 716.9 MPa
+FEA pair-averaged:                    b = 0.0435 mm (+/- element size) | p0 = 713.4 MPa
+peak pressure error -0.49 % | pressure integral vs contact force +1.11 %
+=== rho1 = 4.0 mm, 0.005 mm elements, K = 1e9 ===
+contact force 45.6 N/mm, 20.03 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 3.220 mm): b = 0.0403 mm | p0 = 721.4 MPa
+FEA pair-averaged:                    b = 0.0385 mm (+/- element size) | p0 = 809.0 MPa
+peak pressure error +12.14 % | pressure integral vs contact force +0.97 %

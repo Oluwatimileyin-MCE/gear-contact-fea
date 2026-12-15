@@ -71,7 +71,7 @@ Q = np.array([R_PITCH, 0.0]) + (RHO1 - RHO_P) * u
 
 
 def flanks(t_split):
-    return (involute(t_split * np.sqrt(np.linspace(0, 1, 14))), involute(np.linspace(t_split, t_tip, 12)))
+    return (involute(t_split * np.sqrt(np.linspace(0, 1, 120))), involute(np.linspace(t_split, t_tip, 100)))
 
 
 fa1, fb1 = flanks(t1)

@@ -1,0 +1,35 @@
+=== dense splines, rho1 = 4.0 mm, K = 1e8, 0.005 mm ===
+contact force 45.7 N/mm, 20.02 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 3.220 mm): b = 0.0403 mm | p0 = 722.3 MPa
+FEA pair-averaged:                    b = 0.0398 mm (+/- element size) | p0 = 733.7 MPa
+peak pressure error +1.58 % | pressure integral vs contact force +0.94 %
+=== dense splines, rho1 = 6.0 mm, K = 1e8, 0.005 mm ===
+contact force 55.3 N/mm, 20.01 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 4.246 mm): b = 0.0509 mm | p0 = 691.5 MPa
+FEA pair-averaged:                    b = 0.0508 mm (+/- element size) | p0 = 701.0 MPa
+peak pressure error +1.38 % | pressure integral vs contact force +0.88 %
+=== dense splines, rho1 = 10.261 mm, K = 1e8, 0.005 mm ===
+contact force 64.7 N/mm, 20.01 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 5.130 mm): b = 0.0605 mm | p0 = 680.7 MPa
+FEA pair-averaged:                    b = 0.0595 mm (+/- element size) | p0 = 676.7 MPa
+peak pressure error -0.58 % | pressure integral vs contact force +0.26 %
+=== dense splines, rho1 = 14.521 mm, K = 1e8, 0.005 mm ===
+contact force 55.3 N/mm, 20.01 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 4.246 mm): b = 0.0509 mm | p0 = 691.4 MPa
+FEA pair-averaged:                    b = 0.0499 mm (+/- element size) | p0 = 687.1 MPa
+peak pressure error -0.62 % | pressure integral vs contact force +0.06 %
+=== dense splines, rho1 = 16.521 mm, K = 1e8, 0.005 mm ===
+contact force 45.7 N/mm, 20.01 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 3.220 mm): b = 0.0403 mm | p0 = 722.1 MPa
+FEA pair-averaged:                    b = 0.0397 mm (+/- element size) | p0 = 716.6 MPa
+peak pressure error -0.75 % | pressure integral vs contact force -0.14 %
+=== dense splines, rho1 = 4.0 mm, K = 1e7, 0.005 mm ===
+contact force 45.2 N/mm, 20.02 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 3.220 mm): b = 0.0401 mm | p0 = 718.3 MPa
+FEA pair-averaged:                    b = 0.0447 mm (+/- element size) | p0 = 679.0 MPa
+peak pressure error -5.47 % | pressure integral vs contact force +0.96 %
+=== dense splines, rho1 = 4.0 mm, K = 1e9, 0.005 mm ===
+contact force 45.8 N/mm, 20.03 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 3.220 mm): b = 0.0403 mm | p0 = 722.7 MPa
+FEA pair-averaged:                    b = 0.0385 mm (+/- element size) | p0 = 739.1 MPa
+peak pressure error +2.26 % | pressure integral vs contact force +0.87 %

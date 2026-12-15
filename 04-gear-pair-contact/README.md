@@ -1,4 +1,4 @@
-# 04 - Gear pair contact at the pitch point
+# 04 - Gear pair contact (pitch point and four other positions)
 
 **Goal:** check the contact pressure and contact width between two meshing involute teeth at the pitch point against Hertz theory, before moving to other positions of the mesh cycle.
 
@@ -43,9 +43,37 @@ Contact half-width (Hertz 0.0605 mm for K = 1e8):
 - Remaining penalty sensitivity: K = 1e8 and K = 1e9 differ by 2.4 % at the finest mesh, so the agreement with Hertz should be quoted as within about 3 % over K = 1e8 to 1e9, not as a sub-1 % match.
 
 ## Limits
-One position of the mesh cycle (the pitch point), one load, frictionless, plane strain, one tooth pair carrying the whole load (a real spur pair shares load between two pairs for part of the cycle). Penalty stiffness not tied to element size. Pressure read from nodal stresses on the master side and averaged between neighbours.
+Five positions along the contact path (see the positions section), one load level per position, frictionless, plane strain, one tooth pair carrying the whole load (a real spur pair shares load between two pairs for part of the cycle). Penalty stiffness not tied to element size. Pressure read from nodal stresses on the master side and averaged between neighbours.
 
 ## Problems found along the way
 1. First hypothesis for the 5 % deficit: the flank splines might be too flat at the pitch point (they end there). Tested by measuring the spline curvature (`check_flank_curvature.py`): within 0.5 to 0.8 % of the exact 0.09746 per mm even with 14 points. Ruled out.
 2. Second hypothesis, the penalty stiffness: confirmed by the sweep (`penalty_sweep.txt`) and the convergence study (`convergence.txt`, `convergence_k.txt`).
 3. Lesson: with a fixed K, finer meshes made the contact relatively softer, so the error looked like a mesh effect while it was a setting problem; checking against Hertz at several element sizes exposed it.
+
+## Other positions along the contact path
+At a different position the contact point moves along the line of action; gear 1's flank has radius of curvature rho1 there and gear 2's has rho2 = 20.521 - rho1 (`gear_pair_pos.py`). The script asserts that both flanks pass through the contact point, and the pitch-point case reproduces the earlier model exactly. K = 1e8 MPa/mm, 0.005 mm elements at the contact, flank splines through 120 and 100 points.
+
+| rho1 / rho2 (mm) | R* (mm) | Contact force | FEA p0 (MPa) | Hertz p0 (MPa) | Error | b FEA / Hertz (mm) |
+|---|---|---|---|---|---|---|
+| 4.000 / 16.521 | 3.220 | 45.7 N/mm | 733.7 | 722.3 | +1.58 % | 0.0398 / 0.0403 |
+| 6.000 / 14.521 | 4.246 | 55.3 | 701.0 | 691.5 | +1.38 % | 0.0508 / 0.0509 |
+| 10.261 / 10.261 | 5.130 | 64.7 | 676.7 | 680.7 | -0.58 % | 0.0595 / 0.0605 |
+| 14.521 / 6.000 | 4.246 | 55.3 | 687.1 | 691.4 | -0.62 % | 0.0499 / 0.0509 |
+| 16.521 / 4.000 | 3.220 | 45.7 | 716.6 | 722.1 | -0.75 % | 0.0397 / 0.0403 |
+
+The rim rotation is fixed, so the force differs between positions; Hertz is recomputed from each measured force. In every run the pressure integral matches the contact force within 1.1 % and the force acts at 20.0 to 20.03 degrees from the tangent.
+
+![Pressure at rho1 = 4.0 mm](pos_r400_5um_k8_pressure.png)
+
+### Penalty check at rho1 = 4.0 mm
+| K (MPa/mm) | Peak error | b FEA / Hertz (mm) |
+|---|---|---|
+| 1e7 | -5.47 % | 0.0447 / 0.0401 |
+| 1e8 | +1.58 % | 0.0398 / 0.0403 |
+| 1e9 | +2.26 % | 0.0385 / 0.0403 |
+
+### Findings
+- All five positions agree with Hertz within -0.75 % to +1.58 %. Mirror positions (same R*, gear roles swapped) differ from each other by about 2 points; a slave/master effect of the node-to-surface contact is a possible cause and was not tested.
+- With the first, coarser flank splines (14 and 12 points per flank) the peak pressure was 8 to 10 % high where either gear touched at rho = 4 mm (and about 3.5 % high at rho = 6 mm). A curvature check (`check_curvature_positions.py`) showed the coarse splines were 11.4 % off in curvature at rho = 4 mm and 4.9 % at rho = 6 mm, against 0.3 % or less with 100 points. Refining the mesh did not help (+8.15 %, +10.38 %, +8.90 % at 0.01, 0.005, 0.0025 mm). The mechanism by which the coarse spline raised the pressure was not identified.
+- The soft penalty (K = 1e7) widens the patch at the narrow positions, as in the pitch-point study; at rho1 = 4.0 it gave -5.5 % with the patch 11 % too wide. (An earlier coarse-spline run happened to give -0.5 % at K = 1e7 because the two errors cancelled.)
+- The pitch-point convergence study above used the coarser splines; with dense splines the pitch point gives -0.58 % at 0.005 mm instead of +0.25 %.
