@@ -1,0 +1,49 @@
+=== units: what changed ===
+< E, NU, RHO = 210000.0, 0.3, 7.85e-9
+> E, NU, RHO = 210.0, 0.3, 7.85e-9
+--- result ---
+mesh: 22317 nodes, 13002 tets, 193 fixed nodes, 193 tip nodes
+ccx: job finished
+tip deflection: FEA 757.9422 mm | theory 761.9048 mm | error -0.52 %
+PASS
+--- solver messages ---
+
+=== nobc: what changed ===
+<     f.write("*BOUNDARY\nFIXED, 1, 3\n")
+--- result ---
+mesh: 22317 nodes, 13002 tets, 193 fixed nodes, 193 tip nodes
+ccx: job finished
+tip deflection: FEA 5481665259.0674 mm | theory 0.7619 mm | error +719468565152.59 %
+FAIL: check units, loads, constraints
+--- solver messages ---
+
+=== coarse: what changed ===
+< MESH_SIZE = 2.5
+> MESH_SIZE = 50.0
+--- result ---
+mesh: 448 nodes, 191 tets, 13 fixed nodes, 13 tip nodes
+ccx: job finished
+tip deflection: FEA 0.7529 mm | theory 0.7619 mm | error -1.18 %
+PASS
+--- solver messages ---
+
+=== wrongface: what changed ===
+<     f.write(f"TIP, 3, {-FORCE / len(tip_nodes):.8f}\n")   # force per node = total / nodes
+>     f.write(f"FIXED, 3, {-FORCE / len(tip_nodes):.8f}\n")   # force per node = total / nodes
+--- result ---
+mesh: 22317 nodes, 13002 tets, 193 fixed nodes, 193 tip nodes
+ccx: job finished
+tip deflection: FEA -0.0000 mm | theory 0.7619 mm | error -100.00 %
+FAIL: check units, loads, constraints
+--- solver messages ---
+
+=== pernode: what changed ===
+<     f.write(f"TIP, 3, {-FORCE / len(tip_nodes):.8f}\n")   # force per node = total / nodes
+>     f.write(f"TIP, 3, {-FORCE:.8f}\n")   # force per node = total / nodes
+--- result ---
+mesh: 22317 nodes, 13002 tets, 193 fixed nodes, 193 tip nodes
+ccx: job finished
+tip deflection: FEA 146.2828 mm | theory 0.7619 mm | error +19099.62 %
+FAIL: check units, loads, constraints
+--- solver messages ---
+

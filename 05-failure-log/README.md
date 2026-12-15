@@ -33,5 +33,18 @@ Everything that went wrong or misled while building this repo, with the symptom,
 - Checking the geometry independently of the solver (thickness, curvature).
 - Varying one setting at a time, and treating agreement at one setting as possibly accidental.
 
-## Still to do (deliberate failures from the starter guide)
-Break the cantilever pipeline on purpose and record symptom, solver message, cause and fix for: wrong units, a missing constraint (rigid-body motion), a very coarse mesh, a load on the wrong face. Not run yet.
+## Deliberate failures (cantilever beam, `run_beam_breaks.sh`, raw output in `beam_breaks_output.txt`)
+One error introduced at a time into the validated beam pipeline (correct answer: 0.7619 mm at the tip). In all five cases CalculiX printed "Job finished" and no warning; the solver is not the safety net.
+
+| Break | What the script printed | Solver message | Cause | How it can be caught |
+|---|---|---|---|---|
+| Wrong units: E = 210 instead of 210000 | Tip deflection 757.9 mm on a 200 mm beam, yet **PASS** (reference 761.9 mm, -0.52 %) | None | Wrong input; the hand-calculation reference used the same E, so the comparison could not see it | Plausibility checks on the input (E in the range of steel) and on the result (deflection far below the beam length); never derive the reference from the inputs under test |
+| Missing constraint (no boundary condition) | Tip deflection 5.48e9 mm | None: factorisation completed, one iteration; the log shows 66951 equations = 3 x 22317 nodes, so no degrees of freedom were removed (intact model: 66372) | Rigid-body motion: singular stiffness matrix factored without complaint | Displacement bound; equation count below 3 x nodes; reaction forces balancing the applied load |
+| Very coarse mesh (50 mm instead of 2.5 mm) | 448 nodes, 191 tets; deflection 0.7529 mm (-1.18 %), **PASS** | None | Coarse mesh; quadratic tetrahedra are accurate in bending, so deflection barely suffers (stress was not checked on this mesh) | Mesh-convergence study; check stress as well as deflection |
+| Load on the wrong face (applied to the fixed nodes) | Tip deflection 0.0000 mm (-100 %) | None | The force goes straight into the supports | Deflection of zero under a nonzero load; reaction balance; check the load set |
+| Full 100 N on each of 193 tip nodes | Tip deflection 146.28 mm, 193 times the correct 0.7579 mm | None | `*CLOAD` applies its value to every node of the set | Error ratio equals the node count (193); sum of nodal loads in the deck equals the total load |
+
+Two of my own predictions were wrong: I expected a solver error for the missing constraint, and I expected the wrong-units case to fail. A keyword search for "zero" in the logs also gave false matches (the line "number of nonzero lower triangular matrix elements"), so keyword searches of solver logs need care.
+
+## Still to do
+Add these checks to the beam pipeline so each break above is caught automatically, and rerun the five cases to show that each trips the intended check.
