@@ -11,6 +11,6 @@ Pipeline: build123d (CAD in Python) -> STEP -> Gmsh (mesh) -> CalculiX (solve) -
 | `02-hertz-cylinders/` line contact vs Hertz theory | done |
 | `03-gear-tooth-bending/` root stress vs Lewis | done |
 | `04-gear-pair-contact/` gear pair contact at five positions of the mesh cycle vs Hertz | done |
-| `05-failure-log/` deliberate failures and fixes | planned |
+| `05-failure-log/` failures hit while building the projects, plus planned deliberate breaks | in progress |
 
 Setup: Ubuntu (WSL), `sudo apt install calculix-ccx`, Python 3.12 environments from `requirements-cad.txt` and `requirements-sim.txt`, then `tools/patch_ccx2paraview.sh`.
