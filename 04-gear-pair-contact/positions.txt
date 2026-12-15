@@ -1,0 +1,28 @@
+=== rho1 = 4.0 mm ===
+rho1 = 4.000 mm, rho2 = 16.521 mm, R* = 3.220 mm
+mesh: 31008 nodes, 7693 + 7587 triangles, 110 slave faces, 113 master faces
+contact force 45.6 N/mm, 20.03 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 3.220 mm): b = 0.0402 mm | p0 = 720.9 MPa
+FEA pair-averaged:                    b = 0.0398 mm (+/- element size) | p0 = 795.8 MPa
+peak pressure error +10.38 % | pressure integral vs contact force +1.08 %
+=== rho1 = 6.0 mm ===
+rho1 = 6.000 mm, rho2 = 14.521 mm, R* = 4.246 mm
+mesh: 31460 nodes, 7727 + 7781 triangles, 117 slave faces, 123 master faces
+contact force 55.2 N/mm, 20.01 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 4.246 mm): b = 0.0508 mm | p0 = 690.9 MPa
+FEA pair-averaged:                    b = 0.0496 mm (+/- element size) | p0 = 714.9 MPa
+peak pressure error +3.48 % | pressure integral vs contact force +0.94 %
+=== rho1 = 14.521 mm ===
+rho1 = 14.521 mm, rho2 = 6.000 mm, R* = 4.246 mm
+mesh: 31464 nodes, 7783 + 7727 triangles, 123 slave faces, 117 master faces
+contact force 55.2 N/mm, 20.01 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 4.246 mm): b = 0.0508 mm | p0 = 690.8 MPa
+FEA pair-averaged:                    b = 0.0499 mm (+/- element size) | p0 = 713.1 MPa
+peak pressure error +3.24 % | pressure integral vs contact force +0.07 %
+=== rho1 = 16.521 mm ===
+rho1 = 16.521 mm, rho2 = 4.000 mm, R* = 3.220 mm
+mesh: 31168 nodes, 7627 + 7733 triangles, 113 slave faces, 110 master faces
+contact force 45.5 N/mm, 20.02 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 3.220 mm): b = 0.0402 mm | p0 = 720.7 MPa
+FEA pair-averaged:                    b = 0.0384 mm (+/- element size) | p0 = 781.4 MPa
+peak pressure error +8.41 % | pressure integral vs contact force -0.08 %
