@@ -1,0 +1,24 @@
+=== dense splines, K = 1e8, element size 0.02 mm ===
+mesh: 11532 nodes, 2801 + 2807 triangles, 60 slave faces, 60 master faces
+contact force 64.7 N/mm, 20.01 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 5.130 mm): b = 0.0605 mm | p0 = 680.7 MPa
+FEA pair-averaged:                    b = 0.0586 mm (+/- element size) | p0 = 680.5 MPa
+peak pressure error -0.04 % | pressure integral vs contact force +0.00 %
+=== dense splines, K = 1e8, element size 0.01 mm ===
+mesh: 16840 nodes, 4121 + 4117 triangles, 84 slave faces, 84 master faces
+contact force 64.7 N/mm, 20.01 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 5.130 mm): b = 0.0605 mm | p0 = 680.7 MPa
+FEA pair-averaged:                    b = 0.0593 mm (+/- element size) | p0 = 678.9 MPa
+peak pressure error -0.26 % | pressure integral vs contact force +0.05 %
+=== dense splines, K = 1e8, element size 0.005 mm ===
+mesh: 31596 nodes, 7789 + 7787 triangles, 124 slave faces, 124 master faces
+contact force 64.7 N/mm, 20.01 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 5.130 mm): b = 0.0605 mm | p0 = 680.7 MPa
+FEA pair-averaged:                    b = 0.0595 mm (+/- element size) | p0 = 675.7 MPa
+peak pressure error -0.73 % | pressure integral vs contact force +0.26 %
+=== dense splines, K = 1e8, element size 0.0025 mm ===
+mesh: 79472 nodes, 19725 + 19719 triangles, 194 slave faces, 194 master faces
+contact force 64.7 N/mm, 20.01 deg from the common tangent (line of action: 20.0)
+Hertz for that load (R* = 5.130 mm): b = 0.0605 mm | p0 = 680.7 MPa
+FEA pair-averaged:                    b = 0.0603 mm (+/- element size) | p0 = 676.3 MPa
+peak pressure error -0.65 % | pressure integral vs contact force +0.55 %

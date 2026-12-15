@@ -77,3 +77,15 @@ The rim rotation is fixed, so the force differs between positions; Hertz is reco
 - With the first, coarser flank splines (14 and 12 points per flank) the peak pressure was 8 to 10 % high where either gear touched at rho = 4 mm (and about 3.5 % high at rho = 6 mm). A curvature check (`check_curvature_positions.py`) showed the coarse splines were 11.4 % off in curvature at rho = 4 mm and 4.9 % at rho = 6 mm, against 0.3 % or less with 100 points. Refining the mesh did not help (+8.15 %, +10.38 %, +8.90 % at 0.01, 0.005, 0.0025 mm). The mechanism by which the coarse spline raised the pressure was not identified.
 - The soft penalty (K = 1e7) widens the patch at the narrow positions, as in the pitch-point study; at rho1 = 4.0 it gave -5.5 % with the patch 11 % too wide. (An earlier coarse-spline run happened to give -0.5 % at K = 1e7 because the two errors cancelled.)
 - The pitch-point convergence study above used the coarser splines; with dense splines the pitch point gives -0.58 % at 0.005 mm instead of +0.25 %.
+
+## Pitch-point convergence with the dense flank splines (K = 1e8)
+The convergence tables earlier in this README were run with 14 and 12-point flank splines. Rerun with 120 and 100 points (`convergence_dense.txt`), contact force 64.7 N/mm, Hertz p0 = 680.7 MPa, b = 0.0605 mm:
+
+| Element size | Nodes | Pair-averaged p0 (MPa) | Error vs Hertz | b (mm) | Pressure integral vs force |
+|---|---|---|---|---|---|
+| 0.02 mm | 11,532 | 680.5 | -0.04 % | 0.0586 | +0.00 % |
+| 0.01 mm | 16,840 | 678.9 | -0.26 % | 0.0593 | +0.05 % |
+| 0.005 mm | 31,596 | 675.7 | -0.73 % | 0.0595 | +0.26 % |
+| 0.0025 mm | 79,472 | 676.3 | -0.65 % | 0.0603 | +0.55 % |
+
+The peak changes by 0.09 % between the two finest meshes and the width converges to Hertz. These numbers supersede the K = 1e8 column of the earlier table (which differs by about 1 point because of the coarser splines); the K = 1e7 and K = 1e9 columns above were not rerun with the dense splines. The plot files named `pair_*_k8_pressure.png` now show the dense-spline runs.

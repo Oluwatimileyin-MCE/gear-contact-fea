@@ -39,8 +39,8 @@ def involute(t):
 
 t_p = math.tan(ALPHA)                                  # involute parameter at the pitch circle
 t_tip = math.sqrt((R_TIP / R_BASE) ** 2 - 1)
-flank_a = involute(t_p * np.sqrt(np.linspace(0, 1, 14)))   # base circle -> pitch point
-flank_b = involute(np.linspace(t_p, t_tip, 12))            # pitch point -> tip
+flank_a = involute(t_p * np.sqrt(np.linspace(0, 1, 120)))   # base circle -> pitch point
+flank_b = involute(np.linspace(t_p, t_tip, 100))            # pitch point -> tip
 fillet, th_c = root_fillet(theta0, 10)
 root_a = R_ROOT * np.array([[math.cos(a), math.sin(a)] for a in np.linspace(-math.pi / Z, th_c, 8)])
 wall = np.linspace(fillet[-1], flank_a[0], 4)[1:-1]
