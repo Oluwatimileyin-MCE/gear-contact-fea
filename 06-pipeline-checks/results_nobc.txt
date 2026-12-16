@@ -1,0 +1,15 @@
+mesh: 22317 nodes, 13002 tets, 193 fixed nodes, 193 tip nodes
+PASS  modulus matches the library         deck E = 210000 MPa, library value 210000
+PASS  density matches the library         deck density = 7.85e-09, library value 7.85e-09
+PASS  mesh volume matches the geometry    mesh volume 40000.0 mm^3, geometry 40000.0
+FAIL  constraint present                  no *BOUNDARY card in the deck
+PASS  total load equals the design load   193 nodes x -0.5181 N = -100.00 N (design load -100.0 N)
+PASS  load not on the supports            load set TIP shares 0 nodes with the fixed set
+PASS  solver finished, no warnings        job finished; no warnings
+FAIL  equation count                      66951 equations, expected 3 x (22317 - 193) = 66372
+FAIL  reaction balances the load          reaction (-8.18, -1.42, -8.51) N, expected (0, 0, 100.0)
+PASS  deflection direction                mean tip uz = -5.482e+09 mm (the load acts downward)
+FAIL  displacement size plausible         largest tip displacement 5.786e+09 mm, limit 10.0 mm (5 % of the length)
+FAIL  deflection against theory           tip deflection 5.482e+09 mm, theory (library E) 0.7619 mm, error +719468565152.59 %
+PASS  stress below yield / safety factor  max von Mises (x >= 10 mm) 12.6 MPa, limit yield/1.5 = 166.7 MPa
+BREAK=nobc: 5 of 13 checks failed

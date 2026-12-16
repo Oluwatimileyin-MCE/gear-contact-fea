@@ -1,0 +1,29 @@
+=== BREAK=none ===
+BREAK=none: 0 of 13 checks failed
+=== BREAK=units ===
+FAIL  modulus matches the library         deck E = 210 MPa, library value 210000
+FAIL  displacement size plausible         largest tip displacement 758 mm, limit 10.0 mm (5 % of the length)
+FAIL  deflection against theory           tip deflection 757.9 mm, theory (library E) 0.7619 mm, error +99379.92 %
+BREAK=units: 3 of 13 checks failed
+=== BREAK=nobc ===
+FAIL  constraint present                  no *BOUNDARY card in the deck
+FAIL  equation count                      66951 equations, expected 3 x (22317 - 193) = 66372
+FAIL  reaction balances the load          reaction (-8.18, -1.42, -8.51) N, expected (0, 0, 100.0)
+FAIL  displacement size plausible         largest tip displacement 5.786e+09 mm, limit 10.0 mm (5 % of the length)
+FAIL  deflection against theory           tip deflection 5.482e+09 mm, theory (library E) 0.7619 mm, error +719468565152.59 %
+BREAK=nobc: 5 of 13 checks failed
+=== BREAK=coarse ===
+BREAK=coarse: 0 of 13 checks failed
+=== BREAK=wrongface ===
+FAIL  load not on the supports            load set FIXED shares 193 nodes with the fixed set
+FAIL  reaction balances the load          reaction (0.00, 0.00, 0.00) N, expected (0, 0, 100.0)
+FAIL  deflection direction                mean tip uz = 0 mm (the load acts downward)
+FAIL  deflection against theory           tip deflection -0 mm, theory (library E) 0.7619 mm, error -100.00 %
+BREAK=wrongface: 4 of 13 checks failed
+=== BREAK=pernode ===
+FAIL  total load equals the design load   193 nodes x -100.0000 N = -19300.00 N (design load -100.0 N)
+FAIL  reaction balances the load          reaction (-0.00, -0.00, 19300.00) N, expected (0, 0, 100.0)
+FAIL  displacement size plausible         largest tip displacement 146.3 mm, limit 10.0 mm (5 % of the length)
+FAIL  deflection against theory           tip deflection 146.3 mm, theory (library E) 0.7619 mm, error +19099.62 %
+FAIL  stress below yield / safety factor  max von Mises (x >= 10 mm) 10945.2 MPa, limit yield/1.5 = 166.7 MPa
+BREAK=pernode: 5 of 13 checks failed
