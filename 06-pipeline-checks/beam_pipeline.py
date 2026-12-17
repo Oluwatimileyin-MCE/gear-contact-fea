@@ -21,8 +21,6 @@ E, NU, RHO = LIB["E"], LIB["NU"], LIB["RHO"]
 MESH_SIZE = 2.5
 if BREAK == "density":
     RHO = 7850.0                             # a kg per m3 value entered in tonne per mm3 units
-if BREAK == "density":
-    RHO = 7850.0                             # a kg per m3 value entered in tonne per mm3 units
 if BREAK == "units":
     E = 210.0                                # a GPa value entered in an N/mm^2 deck
 if BREAK == "coarse":

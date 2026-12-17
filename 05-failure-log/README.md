@@ -46,5 +46,5 @@ One error introduced at a time into the validated beam pipeline (correct answer:
 
 Two of my own predictions were wrong: I expected a solver error for the missing constraint, and I expected the wrong-units case to fail. A keyword search for "zero" in the logs also gave false matches (the line "number of nonzero lower triangular matrix elements"), so keyword searches of solver logs need care.
 
-## Still to do
-Add these checks to the beam pipeline so each break above is caught automatically, and rerun the five cases to show that each trips the intended check.
+## Follow-up
+The checks that would have caught each of these five breaks (plus a density unit slip) were built in `06-pipeline-checks`, with a table of which check caught which error. The coarse mesh passes all single-run checks and needs a convergence study instead.
